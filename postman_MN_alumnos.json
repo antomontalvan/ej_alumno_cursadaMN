@@ -1,0 +1,144 @@
+{
+  "info": {
+    "name": "API Alumnos Materias Cursadas (M:N)",
+    "_postman_id": "9a1b2c3d-4e5f-6789-abcd-123456789999",
+    "description": "Colección para testear API con relación M:N (Alumno-Materia-Cursada)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET alumnos",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3001/alumnos"
+      }
+    },
+    {
+      "name": "GET alumno con materias",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3001/alumnos/1"
+      }
+    },
+    {
+      "name": "POST alumno con materias",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Pedro\",\n  \"email\": \"pedro@mail.com\",\n  \"fecha_nacimiento\": \"2001-03-15\",\n  \"materias\": [\n    {\n      \"id\": 1,\n      \"anio\": 2023\n    },\n    {\n      \"id\": 2,\n      \"anio\": 2024\n    }\n  ]\n}"
+        },
+        "url": "http://localhost:3001/alumnos"
+      }
+    },
+    {
+      "name": "PATCH alumno",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Pedro actualizado\",\n  \"materias\": [\n    {\n      \"id\": 1,\n      \"anio\": 2023\n    },\n    {\n      \"id\": 2,\n      \"anio\": 2025,\n      \"aprobada\": true\n    }\n  ]\n}"
+        },
+        "url": "http://localhost:3001/alumnos/1"
+      }
+    },
+    {
+      "name": "DELETE alumno",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:3001/alumnos/1"
+      }
+    },
+    {
+      "name": "GET materias",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3001/materias"
+      }
+    },
+    {
+      "name": "GET materia con alumnos",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3001/materias/1"
+      }
+    },
+    {
+      "name": "POST materia",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Base de Datos\",\n  \"cuatrimestre\": 1\n}"
+        },
+        "url": "http://localhost:3001/materias"
+      }
+    },
+    {
+      "name": "PATCH materia",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Base de Datos II\"\n}"
+        },
+        "url": "http://localhost:3001/materias/1"
+      }
+    },
+    {
+      "name": "DELETE materia",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:3001/materias/1"
+      }
+    },
+    {
+      "name": "PATCH cursada",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"aprobada\": true\n}"
+        },
+        "url": "http://localhost:3001/cursadas/1"
+      }
+    },
+    {
+      "name": "DELETE cursada",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:3001/cursadas/1"
+      }
+    }
+  ]
+}
